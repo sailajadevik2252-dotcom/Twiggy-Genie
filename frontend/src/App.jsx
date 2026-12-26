@@ -161,8 +161,8 @@ function HomePage() {
         </section>
 
         <section className="features" id="restaurants">
-          <h2>Find Restaurants Near You</h2>
-          <p>Choose your city to explore available restaurants.</p>
+          <h2>Find Restaurants Near You to explore💙 </h2>
+          
 
           <div className="search-box">
             <input
@@ -202,16 +202,19 @@ function HomePage() {
         </section>
 
         <section className="assistant-section" id="assistant">
-          <h2>Meet Your Food Genie!</h2>
-          <p>What are you craving today?</p>
-
+          <h2>Meet Your Food Genie!🧞</h2>
+        
+            <p>
+               Tell your Genie what you are craving and get
+              personalized food recommendations!
+          </p>
+          
           <button
-            onClick={() =>
-              window.scrollTo({ top: 0, behavior: "smooth" })
-            }
-          >
-            Start Exploring
-          </button>
+  onClick={() => navigate("/ai-chat")}
+>
+  🧞 Chat with AI Genie
+</button>
+
         </section>
       </main>
 

@@ -68,24 +68,32 @@ function OrderTracking() {
       <h3>Order ID: {order.order_id}</h3>
 
       <h2>Status: {order.status}</h2>
+      {order.status === "DELIVERED" && (
+  <h3>Your order has been delivered successfully! 🎉</h3>
+)}
 
-      <div className="tracking-steps">
-        {statuses.map((status, index) => (
-          <div
-            key={status}
-            className={`tracking-step ${
-              index <= currentIndex ? "completed" : ""
-            }`}
-          >
-            <span>
-              {index <= currentIndex ? "✓" : "○"}
-            </span>
+{order.status === "CANCELLED" && (
+  <h3>This order has been cancelled.</h3>
+)}
 
-            <p>{status.replaceAll("_", " ")}</p>
-          </div>
-        ))}
+      {!["DELIVERED", "CANCELLED"].includes(order.status) && (
+  <div className="tracking-steps">
+    {statuses.map((status, index) => (
+      <div
+        key={status}
+        className={`tracking-step ${
+          index <= currentIndex ? "completed" : ""
+        }`}
+      >
+        <span>
+          {index <= currentIndex ? "✓" : "○"}
+        </span>
+
+        <p>{status.replaceAll("_", " ")}</p>
       </div>
-
+    ))}
+  </div>
+)}
       <h2>Order Total: ₹{order.total_price}</h2>
 
       <p>Your Genie is keeping an eye on your order!</p>

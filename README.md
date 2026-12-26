@@ -72,7 +72,7 @@ Twiggy-Genie/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/sailajadevik2252-dotcom/Twiggy-Genie.git
 cd Twiggy-Genie
 ```
 
@@ -129,6 +129,9 @@ Open the frontend:
 ```text
 http://localhost:5173
 ```
+## 🖥️ Application Demo
+
+The application provides a conversational food-ordering experience where users can search restaurants, explore menus, add dishes to their cart, confirm orders, and track order status.
 
 ## 🔌 MCP Server
 
@@ -157,7 +160,7 @@ The current parser evaluation results:
 | Failed | 0 |
 | Not evaluated | 1 |
 | Errors | 0 |
-| Average parser latency | Approximately 0.0143 seconds |
+| Average parser latency | Approximately 0.0132 seconds |
 
 **Note:** These results represent the parser evaluation, not a complete evaluation of every project feature.
 

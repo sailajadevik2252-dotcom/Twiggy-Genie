@@ -71,13 +71,15 @@ function OrderHistory() {
               : "Not available"}
           </p>
 
-          <button
-            onClick={() =>
-              navigate(`/track-order/${order.order_id}`)
-            }
-          >
-            Track Order 🚚
-          </button>
+         {!["DELIVERED", "CANCELLED"].includes(order.status) && (
+  <button
+    onClick={() =>
+      navigate(`/track-order/${order.order_id}`)
+    }
+  >
+    Track Order 🚚
+  </button>
+)}
         </div>
       ))}
     </div>

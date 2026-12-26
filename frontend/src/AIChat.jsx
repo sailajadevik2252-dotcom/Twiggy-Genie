@@ -140,6 +140,7 @@ function AIChat() {
     ]);
   }
 
+  
   // Place order only after explicit confirmation
   async function confirmOrder() {
     if (!pendingConfirmation?.confirmation_id) {
@@ -147,10 +148,37 @@ function AIChat() {
     }
 
     const token = getToken();
+    const confirmationId = pendingConfirmation.confirmation_id;
+
+    // High-value orders need an additional confirmation
+    if (Number(pendingConfirmation.total_price) > 2000) {
+      const highValueResponse = await fetch(
+        `${API_URL}/api/orders/confirm-high-value?confirmation_id=${encodeURIComponent(
+          confirmationId
+        )}`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const highValueData = await highValueResponse.json();
+
+      if (!highValueResponse.ok) {
+        const errorMessage =
+          typeof highValueData.detail === "string"
+            ? highValueData.detail
+            : JSON.stringify(highValueData.detail || highValueData);
+
+        throw new Error(errorMessage || "High-value confirmation failed.");
+      }
+    }
 
     const response = await fetch(
       `${API_URL}/api/orders/place?confirmation_id=${encodeURIComponent(
-        pendingConfirmation.confirmation_id
+        confirmationId
       )}`,
       {
         method: "POST",
@@ -163,13 +191,16 @@ function AIChat() {
     const data = await response.json();
 
     if (!response.ok) {
-      setPendingConfirmation(null);
-      throw new Error(data.detail || "Unable to place your order.");
+      const errorMessage =
+        typeof data.detail === "string"
+          ? data.detail
+          : JSON.stringify(data.detail || data);
+
+      throw new Error(errorMessage || "Unable to place your order.");
     }
 
     setPendingConfirmation(null);
 
-    // Save latest Order ID for automatic tracking and cancellation
     localStorage.setItem("twiggy_last_order_id", data.order_id);
 
     setCartData({
@@ -193,6 +224,7 @@ function AIChat() {
       },
     ]);
   }
+
 
   // Track an existing order
   async function trackOrder(orderId) {
@@ -430,19 +462,22 @@ console.log("ORDER PREVIEW:", parsedPrefs.intent === "preview_order");
         return;
       }
 
-      // 6. Detect order preview request
-      const isOrderPreview =
-        parsedPrefs.intent === "preview_order" ||
-        /\b(place|checkout|proceed with|confirm)\b.*\border\b/i.test(
-          userMessage
-        ) ||
-        /\bi want to place my order\b/i.test(userMessage) ||
-        /\bi want to order\b/i.test(userMessage);
+      // 6. Detect direct dish order
+const isDirectDishOrder =
+  /\b(?:i want to order|order)\s+\d+\s+.+/i.test(userMessage);
 
-      if (isOrderPreview) {
-        await previewOrder();
-        return;
-      }
+//  Detect order preview request
+const isOrderPreview =
+  (!isDirectDishOrder && parsedPrefs.intent === "preview_order") ||
+  /\b(place|checkout|proceed with|confirm)\b.*\border\b/i.test(
+    userMessage
+  ) ||
+  /\bi want to place my order\b/i.test(userMessage);
+
+if (isOrderPreview) {
+  await previewOrder();
+  return;
+}
 
       // 7. Read saved profile
       const savedProfile = JSON.parse(
@@ -531,9 +566,9 @@ console.log("ORDER PREVIEW:", parsedPrefs.intent === "preview_order");
 
       // 9. ADD TO CART REQUEST
       const isAddToCart =
-        parsedPrefs.intent === "add_to_cart" ||
-        /\b(add|put|include)\b.*\bcart\b/i.test(userMessage);
-
+  parsedPrefs.intent === "add_to_cart" ||
+  isDirectDishOrder ||
+  /\b(add|put|include)\b.*\bcart\b/i.test(userMessage);
       if (isAddToCart) {
         const token = getToken();
 

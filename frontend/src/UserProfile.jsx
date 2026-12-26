@@ -96,16 +96,15 @@ function UserProfile() {
 
   return (
     <div className="profile-page">
-
-      <button
-        type="button"
-        className="profile-back-button"
-        onClick={() => navigate("/")}
-      >
-        ← Back to Home
-      </button>
-
       <div className="profile-card">
+
+  <button
+    type="button"
+    className="profile-back-button"
+    onClick={() => navigate("/")}
+  >
+    ← Back to Home
+  </button>
 
         <h1>🧞 Create Your Food Profile</h1>
 
