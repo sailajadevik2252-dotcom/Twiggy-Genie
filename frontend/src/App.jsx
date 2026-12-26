@@ -15,6 +15,7 @@ import OrderTracking from "./OrderTracking";
 import AIChat from"./AIChat";
 import UserProfile from "./UserProfile";
 import OrderHistory from "./OrderHistory";
+import AuthPage from "./AuthPage";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
@@ -125,7 +126,10 @@ function HomePage() {
 
         
         <button onClick={() => navigate("/profile")}>
-  👤 My Profile
+   ✨ about myself
+</button>
+        <button onClick={() => navigate("/auth")}>
+  👤 Login / Sign Up
 </button>
 
       </nav>
@@ -264,10 +268,11 @@ function App() {
         <Route path="/cart"element={<CartPage/>} />
         <Route path="checkout"element={<CheckoutPage/>} />
         <Route path="/track-order/:orderId"element={<OrderTracking/>}/>
-        <Route path="/profile" element={<UserProfile />} />
+        
 <Route path="/order-history" element={<OrderHistory />} />
         <Route path="/ai-chat"element={<AIChat/>}/>
         <Route path="/profile" element={<UserProfile />} />
+       <Route path="/auth" element={<AuthPage />} />
       </Routes>
     </BrowserRouter>
   );

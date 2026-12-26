@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
@@ -16,6 +16,7 @@ function UserProfile() {
   const [budget, setBudget] = useState(500);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [isExistingProfile, setIsExistingProfile] = useState(false);
 
   const allergyOptions = [
     "peanuts",
@@ -26,6 +27,40 @@ function UserProfile() {
     "shellfish",
   ];
 
+  // Load previously saved profile
+  useEffect(() => {
+    const savedProfile = localStorage.getItem("twiggy_profile");
+
+    if (savedProfile) {
+      try {
+        const profile = JSON.parse(savedProfile);
+
+        setUsername(profile.username || "");
+        setDiet(profile.diet || "veg");
+        setCity(profile.city || "Hyderabad");
+        setBudget(profile.budget ?? 500);
+
+        const savedAllergens = profile.allergens || [];
+
+        setAllergens(
+          savedAllergens.filter((item) =>
+            allergyOptions.includes(item)
+          )
+        );
+
+        const otherAllergies = savedAllergens.filter(
+          (item) => !allergyOptions.includes(item)
+        );
+
+        setOtherAllergen(otherAllergies.join(", "));
+        setShowOther(otherAllergies.length > 0);
+        setIsExistingProfile(true);
+      } catch (err) {
+        console.error("Unable to load profile:", err);
+      }
+    }
+  }, []);
+
   function handleAllergenChange(allergen) {
     setAllergens((prev) =>
       prev.includes(allergen)
@@ -34,29 +69,46 @@ function UserProfile() {
     );
   }
 
-  async function createProfile(e) {
-    e.preventDefault();
-    setLoading(true);
-    setError("");
+  
+async function createProfile(e) {
+  e.preventDefault();
+  setLoading(true);
+  setError("");
 
-    const additionalAllergens = otherAllergen
-      .split(",")
-      .map((item) => item.trim().toLowerCase())
-      .filter(Boolean);
+  const additionalAllergens = otherAllergen
+    .split(",")
+    .map((item) => item.trim().toLowerCase())
+    .filter(Boolean);
 
-    const finalAllergens = [
-      ...new Set([
-        ...allergens,
-        ...(showOther ? additionalAllergens : []),
-      ]),
-    ];
-    console.log("budget entered in profile:",budget);
+  const finalAllergens = [
+    ...new Set([
+      ...allergens,
+      ...(showOther ? additionalAllergens : []),
+    ]),
+  ];
 
-    try {
-      const response = await fetch(`${API_URL}/api/eval/token`, {
-        method: "POST",
+  const profile = {
+    username: username.trim(),
+    diet,
+    allergens: finalAllergens,
+    city,
+    budget: Number(budget),
+  };
+
+  const token = localStorage.getItem("twiggy_token");
+
+  try {
+    const response = await fetch(
+      token
+        ? `${API_URL}/api/eval/profile`
+        : `${API_URL}/api/eval/token`,
+      {
+        method: token ? "PUT" : "POST",
         headers: {
           "Content-Type": "application/json",
+          ...(token
+            ? { Authorization: `Bearer ${token}` }
+            : {}),
         },
         body: JSON.stringify({
           diet,
@@ -64,55 +116,56 @@ function UserProfile() {
           city,
           budget: Number(budget),
         }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.detail || "Unable to create profile.");
       }
+    );
 
-      localStorage.setItem("twiggy_token", data.token);
-      localStorage.setItem("twiggy_username", username.trim());
-      localStorage.setItem(
-  "twiggy_profile",
-  JSON.stringify({
-    username: username.trim(),
-    diet,
-    allergens: finalAllergens,
-    city,
-    budget: Number(budget),
-  })
-);
+    const data = await response.json();
 
-      alert(`Welcome to Twiggy Genie, ${username.trim()}! 💙`);
-      navigate("/ai-chat");
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
+    if (!response.ok) {
+      throw new Error(data.detail || "Unable to save profile.");
     }
+
+    // Only create/store a token for a new profile.
+    if (!token && data.token) {
+      localStorage.setItem("twiggy_token", data.token);
+    }
+
+    localStorage.setItem("twiggy_username", username.trim());
+    localStorage.setItem("twiggy_profile", JSON.stringify(profile));
+
+    setIsExistingProfile(true);
+
+    alert(`Profile saved successfully, ${username.trim()}! 💙`);
+    navigate("/ai-chat");
+  } catch (err) {
+    setError(err.message);
+  } finally {
+    setLoading(false);
   }
+}
+
 
   return (
     <div className="profile-page">
       <div className="profile-card">
 
-  <button
-    type="button"
-    className="profile-back-button"
-    onClick={() => navigate("/")}
-  >
-    ← Back to Home
-  </button>
+        <button
+          type="button"
+          className="profile-back-button"
+          onClick={() => navigate("/")}
+        >
+          ← Back to Home
+        </button>
 
-        <h1>🧞 Create Your Food Profile</h1>
+        <h1>
+          🧞 {isExistingProfile
+            ? "Update Your Food Profile"
+            : "Create Your Food Profile"}
+        </h1>
 
         <p>Tell Twiggy Genie about your food preferences!</p>
 
         <form onSubmit={createProfile}>
-
-          {/* Username */}
           <label>Your Username</label>
 
           <input
@@ -124,7 +177,6 @@ function UserProfile() {
             required
           />
 
-          {/* Diet */}
           <label>Choose Your Diet</label>
 
           <select
@@ -137,11 +189,9 @@ function UserProfile() {
             <option value="nonveg">Non-Vegetarian</option>
           </select>
 
-          {/* Allergies */}
           <label>Food Allergies</label>
 
           <div className="allergy-options">
-
             {allergyOptions.map((allergen) => (
               <label key={allergen}>
                 <input
@@ -166,7 +216,6 @@ function UserProfile() {
               />
               Other
             </label>
-
           </div>
 
           {showOther && (
@@ -180,11 +229,12 @@ function UserProfile() {
                 onChange={(e) => setOtherAllergen(e.target.value)}
               />
 
-              <small>Separate multiple allergies using commas.</small>
+              <small>
+                Separate multiple allergies using commas.
+              </small>
             </div>
           )}
 
-          {/* City */}
           <label>Select Your City</label>
 
           <select
@@ -199,7 +249,6 @@ function UserProfile() {
             <option value="Pune">Pune</option>
           </select>
 
-          {/* Budget */}
           <label>Your Budget (₹)</label>
 
           <input
@@ -216,10 +265,11 @@ function UserProfile() {
 
           <button type="submit" disabled={loading}>
             {loading
-              ? "Creating Profile..."
+              ? "Saving Profile..."
+              : isExistingProfile
+              ? "Update My Profile 💙"
               : "Create My Profile 💙"}
           </button>
-
         </form>
       </div>
     </div>
