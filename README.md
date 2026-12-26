@@ -172,6 +172,51 @@ The current parser evaluation results:
 - Expand automated testing and evaluation.
 - Improve deployment and scalability.
 
+## 🔐 Environment Variables
+
+Create a `.env` file using the example below. Do not upload your actual `.env` file or API keys.
+
+Create `.env.example`:
+
+```env
+# Add required environment variable names here
+# Do not add real API keys or passwords
+```
+
+## 🧪 Test Login Credentials
+
+Use the following test account to verify the application:
+
+- Email: [Add test email]
+- Password: [Add test password]
+
+If users need to create their own account, mention that instead of providing test credentials.
+
+## ✅ Feature Status
+
+| Feature | Status |
+|---|---|
+| Restaurant Search | [Working / Partial / Pending] |
+| Menu Exploration | [Working / Partial / Pending] |
+| Cart Management | [Working / Partial / Pending] |
+| User Profile | [Working / Partial / Pending] |
+| Order Placement | [Working / Partial / Pending] |
+| Order Tracking | [Working / Partial / Pending] |
+| Order Cancellation | [Working / Partial / Pending] |
+| MCP Integration | [Working / Partial / Pending] |
+| AI Food Assistance | [Working / Partial / Pending] |
+
+## 🤖 AI Usage Log
+
+AI tools were used during development for:
+
+- Understanding requirements and planning the application architecture.
+- Debugging and improving frontend and backend code.
+- Exploring API integration and MCP implementation.
+- Preparing documentation and improving code quality.
+
+All generated suggestions were reviewed and tested during development.
+
 ## 👩‍💻 Project Purpose
 
 Twiggy Genie demonstrates how conversational AI, backend APIs, MCP integration, and safety validation can work together to simplify food ordering.
