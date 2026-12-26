@@ -2,7 +2,7 @@
 import { useState } from "react";
 import "./AIChat.css";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 const MAX_NEARBY_DISTANCE_KM = 20;
 
 // Get user's current location
