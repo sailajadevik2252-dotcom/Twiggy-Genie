@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./CheckoutPage.css";
@@ -8,6 +9,8 @@ function CheckoutPage() {
   const navigate = useNavigate();
 
   const [cart, setCart] = useState(null);
+  const [requiresHighValueConfirmation, setRequiresHighValueConfirmation] = useState(false);
+  const [showHighValueWarning, setShowHighValueWarning] = useState(false);
   const [confirmationId, setConfirmationId] = useState("");
   const [loading, setLoading] = useState(true);
   const [placingOrder, setPlacingOrder] = useState(false);
@@ -72,6 +75,11 @@ function CheckoutPage() {
         }
 
         setConfirmationId(id);
+
+        setRequiresHighValueConfirmation(
+          previewData.requires_reconfirmation === true
+        );
+
       } catch (err) {
         setError(err.message);
       } finally {
@@ -123,6 +131,7 @@ function CheckoutPage() {
       setTimeout(() => {
         setShowOrderMagic(false);
       }, 5000);
+
     } catch (err) {
       setError(err.message);
     } finally {
@@ -138,9 +147,56 @@ function CheckoutPage() {
     confirmOrder();
   }
 
+  // Confirm high-value order with the backend.
+  async function approveHighValueOrder() {
+    setPlacingOrder(true);
+    setError("");
+
+    try {
+      const response = await fetch(
+        `${API_URL}/api/orders/confirm-high-value?confirmation_id=${encodeURIComponent(confirmationId)}`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          typeof data.detail === "string"
+            ? data.detail
+            : data.detail?.error || "Unable to confirm high-value order."
+        );
+      }
+
+      setRequiresHighValueConfirmation(false);
+      setShowHighValueWarning(false);
+
+      if (paymentMethod === "COD") {
+        await confirmOrder();
+      } else {
+        setShowPaymentScreen(true);
+      }
+
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setPlacingOrder(false);
+    }
+  }
+
   // Select the next step based on the payment method.
   function proceedToPayment() {
     setError("");
+
+    if (requiresHighValueConfirmation) {
+      setShowHighValueWarning(true);
+      return;
+    }
 
     if (paymentMethod === "COD") {
       confirmOrder();
@@ -154,6 +210,48 @@ function CheckoutPage() {
     return (
       <div className="checkout-page">
         <h2>Preparing your order preview... ✨</h2>
+      </div>
+    );
+  }
+
+  // High-value order confirmation screen
+  if (showHighValueWarning) {
+    return (
+      <div className="checkout-page">
+        <div className="confirmation-box">
+          <h1>⚠️ High-Value Order Alert</h1>
+
+          <h2>Your order exceeds ₹2,000!</h2>
+
+          <p>
+            Grand Total: ₹{cart?.total_price}
+          </p>
+
+          <p>
+            Please review your order carefully.
+            Do you want to continue with this order?
+          </p>
+
+          {error && (
+            <p className="checkout-error">{error}</p>
+          )}
+
+          <button
+            onClick={approveHighValueOrder}
+            disabled={placingOrder}
+          >
+            {placingOrder
+              ? "Processing..."
+              : "Yes, I want to continue ✓"}
+          </button>
+
+          <button
+            onClick={() => setShowHighValueWarning(false)}
+            disabled={placingOrder}
+          >
+            No, go back
+          </button>
+        </div>
       </div>
     );
   }

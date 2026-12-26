@@ -4,12 +4,15 @@ from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
 from backend.app.core.auth import get_user
 
-from backend.app.services.order_service import (
+from backend.app.services.order_service import(
+    
     preview_order,
     place_order,
+    confirm_high_value_order,
     track_order,
     cancel_order,
-    update_order_status
+    update_order_status,
+    get_order_history
 )
 
 router = APIRouter(prefix="/api/orders", tags=["Orders"])
@@ -30,6 +33,20 @@ def get_current_user(
         )
 
     return token
+@router.post("/confirm-high-value")
+def confirm_high_value_order_api(
+    confirmation_id: str,
+    token: str = Depends(get_current_user)
+):
+    result = confirm_high_value_order(token, confirmation_id)
+
+    if "error" in result:
+        raise HTTPException(
+            status_code=400,
+            detail=result
+        )
+
+    return result
 
 
 @router.post("/preview")
@@ -72,6 +89,13 @@ def track_order_api(
         )
 
     return result
+
+# Get order history
+@router.get("/history")
+def order_history_api(
+    token: str = Depends(get_current_user)
+):
+    return get_order_history(token)
 
 
 @router.post("/cancel/{order_id}")

@@ -84,19 +84,13 @@ def check_restaurants_open(user_id):
     return True, None
 
 
-# Preview order
+# preview_order
+
 def preview_order(user_id):
     cart = view_cart(user_id)
 
     if not cart["items"]:
         return {"error": "Your cart is empty."}
-
-    if cart["total_price"] > 2000:
-        return {
-            "error": "Your order total exceeds ₹2,000. Please review your cart.",
-            "requires_reconfirmation": True,
-            "total_price": cart["total_price"]
-        }
 
     is_open, error = check_restaurants_open(user_id)
 
@@ -105,18 +99,28 @@ def preview_order(user_id):
 
     confirmation_id = secrets.token_urlsafe(16)
 
+    high_value = cart["total_price"] > 2000
+
     pending_confirmations[confirmation_id] = {
         "user_id": user_id,
         "cart": cart,
-        "expires_at": datetime.now() + timedelta(minutes=5)
+        "expires_at": datetime.now() + timedelta(minutes=5),
+        "high_value": high_value,
+        "high_value_confirmed": False
     }
 
     return {
         "confirmation_id": confirmation_id,
         "items": cart["items"],
         "total_price": cart["total_price"],
-        "message": "Please confirm your order before placing it."
+        "requires_reconfirmation": high_value,
+        "message": (
+            "Your order exceeds ₹2,000. Please review and confirm."
+            if high_value
+            else "Please confirm your order before placing it."
+        )
     }
+
 
 
 # Place order
@@ -134,16 +138,24 @@ def place_order(user_id, confirmation_id):
         return {
             "error": "Confirmation ID has expired. Preview your cart again."
         }
+        if (
+    confirmation.get("high_value", False)
+    and not confirmation.get("high_value_confirmed", False)
+):
+          return {
+        "error": "High-value order requires a second confirmation.",
+        "requires_reconfirmation": True,
+        "total_price": confirmation["cart"]["total_price"]
+    }
 
     current_cart = view_cart(user_id)
 
-    if current_cart["total_price"] > 2000:
-        del pending_confirmations[confirmation_id]
-        return {
-            "error": "Order exceeds ₹2,000. Please review and confirm again.",
-            "requires_reconfirmation": True,
-            "total_price": current_cart["total_price"]
-        }
+    if current_cart["total_price"] > 2000 and not confirmation.get("high_value_confirmed", False):
+     return {
+        "error": "High-value order requires a second confirmation.",
+        "requires_reconfirmation": True,
+        "total_price": current_cart["total_price"]
+    }
 
     if current_cart != confirmation["cart"]:
         del pending_confirmations[confirmation_id]
@@ -176,6 +188,40 @@ def place_order(user_id, confirmation_id):
 
     return order
 
+# Confirm high-value order
+def confirm_high_value_order(user_id, confirmation_id):
+    confirmation = pending_confirmations.get(confirmation_id)
+
+    if confirmation is None:
+        return {"error": "Invalid confirmation ID."}
+
+    if confirmation["user_id"] != user_id:
+        return {"error": "Unauthorized confirmation."}
+
+    if datetime.now() > confirmation["expires_at"]:
+        del pending_confirmations[confirmation_id]
+        return {"error": "Confirmation expired. Preview your cart again."}
+
+    if not confirmation["high_value"]:
+        return {"error": "This order does not require high-value confirmation."}
+
+    current_cart = view_cart(user_id)
+
+    if current_cart != confirmation["cart"]:
+        del pending_confirmations[confirmation_id]
+        return {"error": "Cart changed. Please preview your order again."}
+
+    if current_cart["total_price"] <= 2000:
+        return {"error": "Order no longer requires high-value confirmation."}
+
+    confirmation["high_value_confirmed"] = True
+
+    return {
+        "success": True,
+        "message": "High-value order confirmed. You may now place your order."
+    }
+
+
 
 # Track order
 def track_order(order_id, user_id):
@@ -195,6 +241,32 @@ def track_order(order_id, user_id):
     orders[order_id] = order
 
     return order
+
+# Get order history for a user
+def get_order_history(user_id):
+    with sqlite3.connect(DB_PATH) as conn:
+        rows = conn.execute(
+            """
+            SELECT order_data FROM orders
+            WHERE user_id = ?
+            """,
+            (user_id,)
+        ).fetchall()
+
+    user_orders = [
+        json.loads(row[0])
+        for row in rows
+    ]
+
+    user_orders.sort(
+        key=lambda order: order.get("created_at", ""),
+        reverse=True
+    )
+
+    return {
+        "total_orders": len(user_orders),
+        "orders": user_orders
+    }
 
 
 # Update order status

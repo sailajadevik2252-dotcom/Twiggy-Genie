@@ -14,6 +14,8 @@ import CheckoutPage from"./CheckoutPage";
 import OrderTracking from "./OrderTracking";
 import AIChat from"./AIChat";
 import UserProfile from "./UserProfile";
+import OrderHistory from "./OrderHistory";
+
 const API_URL = "http://127.0.0.1:8000";
 
 function HomePage() {
@@ -92,6 +94,7 @@ function HomePage() {
 
       <nav className="navbar">
 
+
         <div className="logo">
           <img
             src="/twiggy-genie.png"
@@ -105,25 +108,22 @@ function HomePage() {
 
         </div>
         <button
+  
   className="cart-nav-button"
   onClick={() => navigate("/cart")}
->
+  >
   🛒 My Cart
-
 </button>
-         <button onClick={() => navigate("/ai-chat")}>
+
+<button onClick={() => navigate("/order-history")}>
+  📦 My Orders
+</button>
+
+<button onClick={() => navigate("/ai-chat")}>
   🧞 AI Chat
 </button>
 
-        <select
-          value={language}
-          onChange={(e) => setLanguage(e.target.value)}
-        >
-          <option>English</option>
-          <option>Telugu</option>
-          <option>Hindi</option>
-          <option>Tamil</option>
-        </select>
+        
         <button onClick={() => navigate("/profile")}>
   👤 My Profile
 </button>
@@ -261,6 +261,8 @@ function App() {
         <Route path="/cart"element={<CartPage/>} />
         <Route path="checkout"element={<CheckoutPage/>} />
         <Route path="/track-order/:orderId"element={<OrderTracking/>}/>
+        <Route path="/profile" element={<UserProfile />} />
+<Route path="/order-history" element={<OrderHistory />} />
         <Route path="/ai-chat"element={<AIChat/>}/>
         <Route path="/profile" element={<UserProfile />} />
       </Routes>
