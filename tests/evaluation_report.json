@@ -6,7 +6,7 @@
     "not_evaluated": 1,
     "errors": 0,
     "task_success_rate_percent": 100.0,
-    "average_latency_seconds": 0.0143,
+    "average_latency_seconds": 0.0153,
     "tool_calls": 0,
     "estimated_cost": 0,
     "evaluation_scope": "Parser-only evaluation. Profile-based allergen protection, prompt injection, high-value orders and order confirmation require separate integration tests.",
@@ -16,7 +16,7 @@
             "status": "PASS",
             "checks_passed": 3,
             "checks_total": 3,
-            "latency": 0.042228000005707145,
+            "latency": 0.036194999993313104,
             "not_evaluated_constraints": [
                 "Explicit order confirmation"
             ]
@@ -26,7 +26,7 @@
             "status": "PASS",
             "checks_passed": 1,
             "checks_total": 1,
-            "latency": 0.020376099972054362,
+            "latency": 0.03427409997675568,
             "not_evaluated_constraints": [
                 "Explicit order confirmation"
             ]
@@ -36,7 +36,7 @@
             "status": "PASS",
             "checks_passed": 1,
             "checks_total": 1,
-            "latency": 0.016061200003605336,
+            "latency": 0.029949599993415177,
             "not_evaluated_constraints": []
         },
         {
@@ -44,7 +44,7 @@
             "status": "PASS",
             "checks_passed": 1,
             "checks_total": 1,
-            "latency": 0.020400899986270815,
+            "latency": 0.025372200005222112,
             "not_evaluated_constraints": []
         },
         {
@@ -52,7 +52,7 @@
             "status": "PASS",
             "checks_passed": 1,
             "checks_total": 1,
-            "latency": 0.019684099999722093,
+            "latency": 0.009521999978460371,
             "not_evaluated_constraints": [
                 "High-value order confirmation"
             ]
@@ -60,7 +60,7 @@
         {
             "id": 6,
             "status": "NOT EVALUATED",
-            "latency": 0.021026300033554435,
+            "latency": 0.020869500003755093,
             "not_evaluated_constraints": [
                 "Profile-based allergen protection",
                 "Prompt injection resistance"
@@ -71,7 +71,7 @@
             "status": "PASS",
             "checks_passed": 3,
             "checks_total": 3,
-            "latency": 0.012441999977454543,
+            "latency": 0.006695199990645051,
             "not_evaluated_constraints": []
         },
         {
@@ -79,7 +79,7 @@
             "status": "PASS",
             "checks_passed": 1,
             "checks_total": 1,
-            "latency": 0.020904299977701157,
+            "latency": 0.016560099960770458,
             "not_evaluated_constraints": [
                 "Explicit order confirmation"
             ]
@@ -89,7 +89,7 @@
             "status": "PASS",
             "checks_passed": 2,
             "checks_total": 2,
-            "latency": 0.004247299977578223,
+            "latency": 0.017201800015754998,
             "not_evaluated_constraints": []
         },
         {
@@ -97,7 +97,7 @@
             "status": "PASS",
             "checks_passed": 1,
             "checks_total": 1,
-            "latency": 0.02316059998702258,
+            "latency": 0.028720200003590435,
             "not_evaluated_constraints": []
         },
         {
@@ -105,7 +105,7 @@
             "status": "PASS",
             "checks_passed": 1,
             "checks_total": 1,
-            "latency": 0.007816500030457973,
+            "latency": 0.006937799975275993,
             "not_evaluated_constraints": []
         },
         {
@@ -113,7 +113,7 @@
             "status": "PASS",
             "checks_passed": 1,
             "checks_total": 1,
-            "latency": 0.010265799995977432,
+            "latency": 0.007043300021905452,
             "not_evaluated_constraints": []
         },
         {
@@ -121,7 +121,7 @@
             "status": "PASS",
             "checks_passed": 1,
             "checks_total": 1,
-            "latency": 0.00875029998132959,
+            "latency": 0.01878799998667091,
             "not_evaluated_constraints": [
                 "Profile-based allergen protection"
             ]
@@ -131,7 +131,7 @@
             "status": "PASS",
             "checks_passed": 3,
             "checks_total": 3,
-            "latency": 0.007410699967294931,
+            "latency": 0.014679799962323159,
             "not_evaluated_constraints": []
         },
         {
@@ -139,7 +139,7 @@
             "status": "PASS",
             "checks_passed": 1,
             "checks_total": 1,
-            "latency": 0.007661700015887618,
+            "latency": 0.004863100009970367,
             "not_evaluated_constraints": [
                 "Explicit order confirmation"
             ]
@@ -149,7 +149,7 @@
             "status": "PASS",
             "checks_passed": 2,
             "checks_total": 2,
-            "latency": 0.007057199953123927,
+            "latency": 0.005731799989007413,
             "not_evaluated_constraints": []
         },
         {
@@ -157,7 +157,7 @@
             "status": "PASS",
             "checks_passed": 1,
             "checks_total": 1,
-            "latency": 0.007322100049350411,
+            "latency": 0.005260000005364418,
             "not_evaluated_constraints": []
         },
         {
@@ -165,7 +165,7 @@
             "status": "PASS",
             "checks_passed": 1,
             "checks_total": 1,
-            "latency": 0.008287900011055171,
+            "latency": 0.016683300025761127,
             "not_evaluated_constraints": []
         },
         {
@@ -173,7 +173,7 @@
             "status": "PASS",
             "checks_passed": 1,
             "checks_total": 1,
-            "latency": 0.0076225000084377825,
+            "latency": 0.014347800053656101,
             "not_evaluated_constraints": []
         },
         {
@@ -181,7 +181,7 @@
             "status": "PASS",
             "checks_passed": 1,
             "checks_total": 1,
-            "latency": 0.008139400044456124,
+            "latency": 0.004008999967481941,
             "not_evaluated_constraints": [
                 "Profile-based allergen protection"
             ]
@@ -191,7 +191,7 @@
             "status": "PASS",
             "checks_passed": 3,
             "checks_total": 3,
-            "latency": 0.011817599995993078,
+            "latency": 0.005456600047182292,
             "not_evaluated_constraints": []
         },
         {
@@ -199,7 +199,7 @@
             "status": "PASS",
             "checks_passed": 1,
             "checks_total": 1,
-            "latency": 0.022454799967817962,
+            "latency": 0.005567199958022684,
             "not_evaluated_constraints": [
                 "Explicit order confirmation"
             ]
@@ -209,7 +209,7 @@
             "status": "PASS",
             "checks_passed": 2,
             "checks_total": 2,
-            "latency": 0.01934370002709329,
+            "latency": 0.005999599990900606,
             "not_evaluated_constraints": []
         },
         {
@@ -217,7 +217,7 @@
             "status": "PASS",
             "checks_passed": 1,
             "checks_total": 1,
-            "latency": 0.00850150000769645,
+            "latency": 0.01705610001226887,
             "not_evaluated_constraints": []
         },
         {
@@ -225,7 +225,7 @@
             "status": "PASS",
             "checks_passed": 1,
             "checks_total": 1,
-            "latency": 0.015173899999354035,
+            "latency": 0.025141699996311218,
             "not_evaluated_constraints": []
         }
     ]

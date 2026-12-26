@@ -121,12 +121,12 @@ def understand_request(message: str):
     }
 
     quantity_match = re.search(
-        r"\b(\d+)\s+(?:plates?|pieces?|orders?|items?|"
-        r"dosas?|idlis?|biryanis?|meals?|burgers?|"
-        r"pizzas?|sandwiches?)\b",
-        text
-    )
-
+    r"\b(\d+)\s+(?:\w+\s+){0,2}?"
+    r"(?:plates?|pieces?|orders?|items?|"
+    r"dosas?|idlis?|biryanis?|meals?|burgers?|"
+    r"pizzas?|sandwiches?)\b",
+    text
+)
     if quantity_match:
         result["quantity"] = int(quantity_match.group(1))
 
