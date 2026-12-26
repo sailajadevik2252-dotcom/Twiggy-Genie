@@ -4,10 +4,22 @@ from backend.app.api.menu import router as menu_router
 from backend.app.api.cart import router as cart_router
 from backend.app.api.auth import router as auth_router
 from backend.app.api.order import router as order_router
+from backend.app.api.assistant import router as assistant_router
+from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI(
     title="Twiggy Genie API",
     description="Your Wish. Our Genie. Deliciously Delivered!",
     version="1.0.0"
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 app.include_router(restaurant_router)
@@ -15,6 +27,7 @@ app.include_router(menu_router)
 app.include_router(cart_router)
 app.include_router(auth_router)
 app.include_router(order_router)
+app.include_router(assistant_router)
 
 @app.get("/")
 def home():

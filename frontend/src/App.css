@@ -1,0 +1,606 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f5faff;
+  color: #172b4d;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  background: white;
+  box-shadow: 0 3px 15px rgba(40, 90, 150, 0.08);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 25px;
+  font-weight: 800;
+  color: #1769c2;
+}
+
+.logo-mascot {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #334765;
+  font-weight: 600;
+}
+
+.nav-links a:hover {
+  color: #1675df;
+}
+
+.navbar select {
+  padding: 9px 14px;
+  border: 1px solid #cbdcf0;
+  border-radius: 10px;
+  background: white;
+  color: #1769c2;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 85px 10%;
+  min-height: 480px;
+  background: linear-gradient(120deg, #e8f4ff, #f8fbff);
+}
+
+.hero-content {
+  max-width: 600px;
+}
+
+.tagline {
+  color: #ed8a32;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: 52px;
+  line-height: 1.15;
+  color: #16365f;
+}
+
+.hero h1 span {
+  color: #1976d2;
+}
+
+.description {
+  margin: 22px 0;
+  color: #64748b;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  background: white;
+  padding: 9px;
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(30, 90, 150, 0.1);
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 12px;
+  font-size: 15px;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 13px 24px;
+  background: #1976d2;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #105ca9;
+}
+
+.hero-note {
+  margin-top: 20px;
+  color: #718096;
+  font-size: 14px;
+}
+
+.genie-image {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: #d8ecff;
+  font-size: 150px;
+}
+
+.food-bubble {
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  font-size: 48px;
+  background: white;
+  padding: 12px;
+  border-radius: 50%;
+  box-shadow: 0 5px 15px #b7d8f5;
+}
+
+.features {
+  padding: 65px 8%;
+  text-align: center;
+}
+
+.features h2,
+.assistant-section h2 {
+  font-size: 32px;
+  color: #16365f;
+  margin-bottom: 35px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.feature-card {
+  background: white;
+  padding: 35px 22px;
+  border-radius: 18px;
+  box-shadow: 0 5px 22px rgba(30, 90, 150, 0.08);
+}
+
+.feature-card span {
+  font-size: 42px;
+}
+
+.feature-card h3 {
+  margin: 15px 0 10px;
+  color: #1976d2;
+}
+
+.feature-card p {
+  color: #718096;
+  line-height: 1.6;
+}
+
+.assistant-section {
+  margin: 20px 8% 60px;
+  padding: 55px 20px;
+  text-align: center;
+  border-radius: 22px;
+  background: #e4f2ff;
+}
+
+.assistant-section p {
+  color: #64748b;
+  margin-bottom: 22px;
+}
+
+footer {
+  text-align: center;
+  padding: 22px;
+  background: #16365f;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 55px 6%;
+    gap: 35px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .genie-image {
+    width: 210px;
+    height: 210px;
+    font-size: 110px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+}
+.genie-image {
+  width: 180px;
+  height: 220px;
+  flex: 0 0 180px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.genie-mascot {
+  width: 180px;
+  height: 220px;
+  max-width: 180px;
+  max-height: 220px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .genie-image {
+    width: 150px;
+    height: 180px;
+    flex-basis: 150px;
+  }
+
+  .genie-mascot {
+    width: 150px;
+    height: 180px;
+  }
+}
+.magic-fog {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(210, 240, 255, 0.65);
+  backdrop-filter: blur(7px);
+  animation: fogScreen 0.7s ease forwards;
+}
+
+/* Main swirling cyclone */
+.magic-fog::before {
+  content: "";
+  position: absolute;
+  width: 180vmax;
+  height: 180vmax;
+  border-radius: 50%;
+  background:
+    conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      rgba(90, 190, 255, 0.12) 45deg,
+      rgba(210, 245, 255, 0.8) 90deg,
+      transparent 135deg,
+      rgba(80, 170, 255, 0.4) 200deg,
+      transparent 270deg,
+      rgba(200, 240, 255, 0.7) 320deg,
+      transparent 360deg
+    );
+  filter: blur(35px);
+  animation: cycloneSpin 4s linear infinite;
+}
+
+/* Second layer of moving mist */
+.magic-fog::after {
+  content: "";
+  position: absolute;
+  width: 150vmax;
+  height: 150vmax;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse, rgba(255,255,255,0.8), transparent 55%),
+    conic-gradient(
+      transparent,
+      rgba(100, 190, 255, 0.45),
+      transparent,
+      rgba(220, 245, 255, 0.8),
+      transparent
+    );
+  filter: blur(45px);
+  animation: cycloneReverse 5s linear infinite;
+}
+
+.fog-text {
+  position: relative;
+  z-index: 2;
+  color: #1769aa;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 0 15px white;
+  animation: textGlow 1s ease-in-out infinite alternate;
+}
+
+@keyframes cycloneSpin {
+  from {
+    transform: rotate(0deg) scale(0.9);
+  }
+  to {
+    transform: rotate(360deg) scale(1.1);
+  }
+}
+
+@keyframes cycloneReverse {
+  from {
+    transform: rotate(360deg) scale(1.1);
+  }
+  to {
+    transform: rotate(0deg) scale(0.9);
+  }
+}
+
+@keyframes fogScreen {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes textGlow {
+  from {
+    opacity: 0.65;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+/* Twiggy Genie - User Profile Page */
+
+.profile-page {
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: #f0f7ff;
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 35px;
+  background: #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 8px 30px rgba(30, 90, 160, 0.12);
+  border: 1px solid #dbeafe;
+}
+
+.profile-card h1 {
+  color: #123c72;
+  text-align: center;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.profile-card > p {
+  color: #64748b;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.profile-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-card form > label {
+  color: #173f70;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.profile-card select,
+.profile-card input[type="number"] {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  background: #f8fbff;
+  font-size: 15px;
+  outline: none;
+}
+
+.profile-card select:focus,
+.profile-card input:focus {
+  border-color: #3182ce;
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.12);
+}
+
+.allergy-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 15px;
+  background: #f3f8ff;
+  border-radius: 12px;
+}
+
+.allergy-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #334155;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.allergy-options input {
+  accent-color: #2563eb;
+  width: 16px;
+  height: 16px;
+}
+
+.profile-card form button {
+  margin-top: 18px;
+  padding: 14px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.profile-card form button:hover {
+  background: #174bb5;
+  transform: translateY(-2px);
+}
+
+.profile-card form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.profile-error {
+  color: #dc2626;
+  font-size: 14px;
+}
+
+@media (max-width: 550px) {
+  .profile-card {
+    padding: 24px 18px;
+  }
+
+  .profile-card h1 {
+    font-size: 23px;
+  }
+}
+
+/* Profile form text visibility fix */
+
+.profile-card input,
+.profile-card select {
+  color: #17365d !important;
+  background-color: #ffffff !important;
+}
+
+.profile-card input::placeholder {
+  color: #94a3b8 !important;
+}
+
+.profile-card select option {
+  color: #17365d;
+  background: #ffffff;
+}
+
+.profile-back-button {
+  align-self: flex-start;
+  position: absolute;
+  top: 20px;
+  left: 25px;
+  width: auto;
+  padding: 10px 18px;
+  background: white;
+  color: #174b85;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  z-index: 5;
+}
+
+/* Other allergy field */
+
+.other-allergy-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.other-allergy-field input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  color: #17365d;
+  background: #ffffff;
+}
+
+.other-allergy-field small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* Stylish Username Field */
+
+.profile-card input[type="text"] {
+  width: 100%;
+  height: 48px;
+  padding: 12px 16px;
+  border: 1.5px solid #bfdbfe;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f0f7ff, #ffffff);
+  color: #17365d;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.profile-card input[type="text"]:focus {
+  border-color: #3182ce;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(49, 130, 206, 0.12);
+  transform: translateY(-1px);
+}
+
+.profile-card input[type="text"]::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}

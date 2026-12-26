@@ -27,7 +27,9 @@ def search_restaurants(
     veg_type=None,
     max_price=None,
     customer_lat=None,
-    customer_lng=None
+    customer_lng=None,
+    restaurant_only=False,
+    include_closed=False
 ):
     restaurants = load_restaurants()
     dishes = load_dishes()
@@ -36,7 +38,8 @@ def search_restaurants(
 
     for restaurant in restaurants:
 
-        if not restaurant.get("is_open", False):
+        # Include closed restaurants when requested
+        if not include_closed and not restaurant.get("is_open", False):
             continue
 
         if city and restaurant.get("city", "").lower() != city.lower():
@@ -53,40 +56,49 @@ def search_restaurants(
             if dish.get("restaurant_id") == restaurant.get("id")
         ]
 
-        if veg_type:
-            restaurant_dishes = [
-                dish for dish in restaurant_dishes
-                if dish.get("veg_type", "").lower() == veg_type.lower()
-            ]
+        # Apply food filters only for food searches
+        if not restaurant_only:
 
-        if max_price is not None:
-            restaurant_dishes = [
-                dish for dish in restaurant_dishes
-                if dish.get("price", 0) <= max_price
-            ]
+            if veg_type:
+                restaurant_dishes = [
+                    dish for dish in restaurant_dishes
+                    if dish.get("veg_type", "").lower() == veg_type.lower()
+                ]
 
-        if not restaurant_dishes:
-            continue
+            if max_price is not None:
+                restaurant_dishes = [
+                    dish for dish in restaurant_dishes
+                    if dish.get("price", 0) <= max_price
+                ]
+
+            if not restaurant_dishes:
+                continue
 
         restaurant_result = {
-            **restaurant,
-            "matching_dishes_count": len(restaurant_dishes)
+            key: value
+            for key, value in restaurant.items()
+            if key != "description"
         }
 
-        if customer_lat is not None and customer_lng is not None:
+        restaurant_result["matching_dishes_count"] = len(restaurant_dishes)
+
+        if customer_lat is not None and customer_lng is not None and restaurant.get("is_open", False):
+
             fastest_dish = min(
                 restaurant_dishes,
-                key=lambda dish: dish.get("prep_minutes", 0)
+                key=lambda dish: dish.get("prep_minutes", 0),
+                default=None
             )
 
-            eta = calculate_delivery_eta(
-                restaurant=restaurant,
-                prep_minutes=fastest_dish.get("prep_minutes", 0),
-                customer_lat=customer_lat,
-                customer_lng=customer_lng
-            )
+            if fastest_dish:
+                eta = calculate_delivery_eta(
+                    restaurant=restaurant,
+                    prep_minutes=fastest_dish.get("prep_minutes", 0),
+                    customer_lat=customer_lat,
+                    customer_lng=customer_lng
+                )
 
-            restaurant_result["delivery_eta"] = eta
+                restaurant_result["delivery_eta"] = eta
 
         results.append(restaurant_result)
 

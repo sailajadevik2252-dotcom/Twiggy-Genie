@@ -1,0 +1,130 @@
+.tracking-page {
+  max-width: 850px;
+  margin: 40px auto;
+  padding: 35px;
+  background: #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 8px 30px rgba(30, 100, 180, 0.10);
+  color: #17365d;
+  text-align: center;
+}
+
+.tracking-page h1 {
+  color: #1265c5;
+  font-size: 32px;
+  margin: 25px 0 12px;
+}
+
+.tracking-page h2 {
+  color: #17365d;
+}
+
+.tracking-page h3 {
+  color: #55718e;
+}
+
+.tracking-page button {
+  background: #1675dc;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tracking-page button:hover {
+  background: #0959ad;
+}
+
+.tracking-steps {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 45px 0;
+}
+
+.tracking-step {
+  flex: 1;
+  color: #9aabc0;
+  position: relative;
+}
+
+.tracking-step span {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e8eef5;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.tracking-step.completed {
+  color: #168b58;
+  font-weight: 700;
+}
+
+.tracking-step.completed span {
+  background: #d8f5e6;
+  color: #168b58;
+}
+
+.tracking-step p {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.tracking-page > p {
+  color: #60758d;
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  .tracking-page {
+    margin: 15px;
+    padding: 20px 12px;
+  }
+
+  .tracking-page h1 {
+    font-size: 25px;
+  }
+
+  .tracking-steps {
+    gap: 3px;
+  }
+
+  .tracking-step span {
+    width: 32px;
+    height: 32px;
+    font-size: 17px;
+  }
+
+  .tracking-step p {
+    font-size: 10px;
+  }
+}
+/* Connecting line between tracking steps */
+.tracking-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 60%;
+  width: 80%;
+  height: 4px;
+  background: #e8eef5;
+  z-index: 0;
+}
+
+.tracking-step.completed:not(:last-child)::after {
+  background: #168b58;
+}
+
+.tracking-step span {
+  position: relative;
+  z-index: 1;
+}

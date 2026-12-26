@@ -1,7 +1,9 @@
-from fastapi import APIRouter, HTTPException, Depends
+
+from fastapi import APIRouter, HTTPException, Depends, Query
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
 from backend.app.core.auth import get_user
+
 from backend.app.services.order_service import (
     preview_order,
     place_order,
@@ -19,8 +21,9 @@ def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(security)
 ):
     token = credentials.credentials
+    user = get_user(token)
 
-    if get_user(token) is None:
+    if user is None:
         raise HTTPException(
             status_code=401,
             detail="Invalid or expired token"
@@ -30,63 +33,53 @@ def get_current_user(
 
 
 @router.post("/preview")
-def preview_user_order(token: str = Depends(get_current_user)):
+def order_preview(token: str = Depends(get_current_user)):
     result = preview_order(token)
 
     if "error" in result:
-        raise HTTPException(status_code=400, detail=result["error"])
+        raise HTTPException(status_code=400, detail=result)
 
     return result
 
 
 @router.post("/place")
-def place_user_order(
+def place_order_api(
     confirmation_id: str,
     token: str = Depends(get_current_user)
 ):
     result = place_order(token, confirmation_id)
 
     if "error" in result:
-        raise HTTPException(status_code=400, detail=result["error"])
+        raise HTTPException(
+            status_code=400,
+            detail=result
+        )
 
     return result
 
 
 @router.get("/track/{order_id}")
-def track_user_order(
+def track_order_api(
     order_id: str,
     token: str = Depends(get_current_user)
 ):
     result = track_order(order_id, token)
 
     if result is None:
-        raise HTTPException(status_code=404, detail="Order not found")
+        raise HTTPException(
+            status_code=404,
+            detail="Order not found"
+        )
 
     return result
 
 
 @router.post("/cancel/{order_id}")
-def cancel_user_order(
+def cancel_order_api(
     order_id: str,
     token: str = Depends(get_current_user)
 ):
     result = cancel_order(order_id, token)
-
-    if result is None:
-        raise HTTPException(status_code=404, detail="Order not found")
-
-    if "error" in result:
-        raise HTTPException(status_code=400, detail=result["error"])
-
-    return result
-
-@router.post("/simulate/{order_id}")
-def simulate_order_status(
-    order_id: str,
-    status: str,
-    token: str = Depends(get_current_user)
-):
-    result = update_order_status(order_id, status.upper())
 
     if result is None:
         raise HTTPException(
@@ -100,7 +93,27 @@ def simulate_order_status(
             detail=result["error"]
         )
 
-    return {
-        "message": "Order status updated successfully",
-        "order": result
-    }
+    return result
+
+
+@router.post("/simulate/{order_id}")
+def simulate_order_status(
+    order_id: str,
+    status: str = Query(...),
+    token: str = Depends(get_current_user)
+):
+    result = update_order_status(order_id, status, token)
+
+    if result is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Order not found"
+        )
+
+    if "error" in result:
+        raise HTTPException(
+            status_code=400,
+            detail=result["error"]
+        )
+
+    return result
